@@ -1,0 +1,69 @@
+# OT/ICS monitor lab - Milestone 3 (Zeek behavior + Suricata signatures)
+# Simulated process network (10.10.0.0/24) + a passive Zeek sensor.
+#
+#   hmi (10.10.0.20) ----Modbus/TCP:502----> plc (10.10.0.10)
+#   attacker (10.10.0.66, opt-in profile) --> plc
+#   sensor shares the PLC's network namespace, so it passively sees
+#   every packet to/from the PLC (stand-in for a SPAN/mirror port).
+
+services:
+  plc:
+    build: ./plc
+    container_name: ot-plc
+    networks:
+      ot_net:
+        ipv4_address: 10.10.0.10
+
+  hmi:
+    build: ./hmi
+    container_name: ot-hmi
+    environment:
+      PLC_HOST: plc
+      POLL_INTERVAL: "${POLL_INTERVAL:-2}"   # override to simulate polling drift
+    depends_on: [plc]
+    networks:
+      ot_net:
+        ipv4_address: 10.10.0.20
+
+  sensor:
+    build: ./sensor
+    container_name: ot-sensor
+    network_mode: "service:plc"      # passive tap on the PLC's interface
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./logs:/logs
+      - ./sensor/zeek:/opt/ot-monitor:ro
+
+  suricata:
+    image: jasonish/suricata:7.0     # if the tag won't pull, use :latest
+    container_name: ot-suricata
+    network_mode: "service:plc"      # same passive tap as the Zeek sensor
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    # -k none: ignore checksum offload; -S: load ONLY our OT rules;
+    # modbus parser is disabled by default so we switch it on
+    command: >
+      -i eth0 -k none
+      -S /opt/ot-rules/ot-modbus.rules
+      --set app-layer.protocols.modbus.enabled=yes
+    volumes:
+      - ./sensor/suricata/ot-modbus.rules:/opt/ot-rules/ot-modbus.rules:ro
+      - ./logs/suricata:/var/log/suricata
+    depends_on: [plc]
+
+  attacker:
+    build: ./attacker
+    container_name: ot-attacker
+    profiles: ["attack"]             # only runs when you ask for it
+    environment:
+      PLC_HOST: plc
+    depends_on: [plc]
+    networks:
+      ot_net:
+        ipv4_address: 10.10.0.66
+
+networks:
+  ot_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
