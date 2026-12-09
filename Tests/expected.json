@@ -1,0 +1,21 @@
+{
+  "normal": {
+    "suricata": {},
+    "zeek": {},
+    "zeek_function_codes": []
+  },
+  "attack-mix": {
+    "suricata": {
+      "1000001": 1,
+      "1000003": 1,
+      "1000010": 1,
+      "1000011": 1,
+      "1000020": 2
+    },
+    "zeek": {
+      "New_Modbus_Master": 1,
+      "New_Modbus_Function": 3
+    },
+    "zeek_function_codes": [5, 6, 8]
+  }
+}

@@ -1,0 +1,38 @@
+---------------------------------------------------------------------------------------------------
+Date: 12/9/2026 -- 21:35:36 (uptime: 0d, 00h 00m 01s)
+---------------------------------------------------------------------------------------------------
+Counter                                                      | TM Name                   | Value
+---------------------------------------------------------------------------------------------------
+decoder.pkts                                                 | Total                     | 539
+decoder.bytes                                                | Total                     | 40145
+decoder.ipv4                                                 | Total                     | 539
+decoder.ethernet                                             | Total                     | 539
+decoder.tcp                                                  | Total                     | 539
+tcp.syn                                                      | Total                     | 4
+tcp.synack                                                   | Total                     | 4
+decoder.avg_pkt_size                                         | Total                     | 74
+decoder.max_pkt_size                                         | Total                     | 95
+flow.total                                                   | Total                     | 5
+flow.tcp                                                     | Total                     | 5
+flow.wrk.spare_sync_avg                                      | Total                     | 100
+flow.wrk.spare_sync                                          | Total                     | 5
+tcp.sessions                                                 | Total                     | 4
+tcp.ssn_from_pool                                            | Total                     | 4
+tcp.segment_from_cache                                       | Total                     | 37
+tcp.segment_from_pool                                        | Total                     | 9
+detect.alert                                                 | Total                     | 6
+detect.alerts_suppressed                                     | Total                     | 18
+app_layer.flow.modbus                                        | Total                     | 4
+app_layer.tx.modbus                                          | Total                     | 23
+flow.end.state.new                                           | Total                     | 1
+flow.end.state.closed                                        | Total                     | 4
+flow.end.tcp_state.closed                                    | Total                     | 4
+flow.mgr.rows_per_sec                                        | Total                     | 7208
+flow.spare                                                   | Total                     | 9900
+memcap_pressure                                              | Total                     | 11
+memcap_pressure_max                                          | Total                     | 11
+flow.recycler.recycled                                       | Total                     | 5
+flow.recycler.queue_max                                      | Total                     | 5
+tcp.memuse                                                   | Total                     | 7471104
+tcp.reassembly_memuse                                        | Total                     | 1376256
+flow.memuse                                                  | Total                     | 7154304

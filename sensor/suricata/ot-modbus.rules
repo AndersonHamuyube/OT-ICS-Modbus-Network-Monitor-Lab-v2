@@ -10,7 +10,7 @@ alert modbus !10.10.0.20 any -> any 502 (msg:"OT-MODBUS Write Single Register fr
 alert modbus !10.10.0.20 any -> any 502 (msg:"OT-MODBUS Write Multiple Registers from non-allowlisted host"; modbus: function 16; priority:1; metadata: mitre_ics_technique T0836, severity high; sid:1000004; rev:1;)
 
 # --- Diagnostics (rare in normal operation; abusable to disrupt devices) ---
-alert modbus any any -> any 502 (msg:"OT-MODBUS Diagnostics function used"; modbus: function 8; priority:2; metadata: severity medium; sid:1000010; rev:1;)
+alert modbus any any -> any 502 (msg:"OT-MODBUS Diagnostics function used"; modbus: function 8; priority:2; metadata: severity medium, mitre_ics_technique T0855; sid:1000010; rev:1;)
 alert modbus any any -> any 502 (msg:"OT-MODBUS Diagnostics: Restart Communications Option"; modbus: function 8, subfunction 1; priority:1; metadata: mitre_ics_technique T0816, severity high; sid:1000011; rev:1;)
 
 # --- Read sweep / reconnaissance from a non-HMI host ---

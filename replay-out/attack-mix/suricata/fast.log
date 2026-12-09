@@ -1,0 +1,6 @@
+12/09/2026-21:02:11.273883  [**] [1:1000001:1] OT-MODBUS Write Single Coil from non-allowlisted host [**] [Classification: (null)] [Priority: 1] {TCP} 10.10.0.66:33006 -> 10.10.0.10:502
+12/09/2026-21:02:04.259468  [**] [1:1000020:1] OT-MODBUS Read sweep from non-allowlisted host [**] [Classification: (null)] [Priority: 2] {TCP} 10.10.0.66:40018 -> 10.10.0.10:502
+12/09/2026-21:02:17.766312  [**] [1:1000003:1] OT-MODBUS Write Single Register from non-allowlisted host [**] [Classification: (null)] [Priority: 1] {TCP} 10.10.0.66:33008 -> 10.10.0.10:502
+12/09/2026-21:02:24.414759  [**] [1:1000011:1] OT-MODBUS Diagnostics: Restart Communications Option [**] [Classification: (null)] [Priority: 1] {TCP} 10.10.0.66:44510 -> 10.10.0.10:502
+12/09/2026-21:02:24.414759  [**] [1:1000010:1] OT-MODBUS Diagnostics function used [**] [Classification: (null)] [Priority: 2] {TCP} 10.10.0.66:44510 -> 10.10.0.10:502
+12/09/2026-21:02:04.262469  [**] [1:1000020:1] OT-MODBUS Read sweep from non-allowlisted host [**] [Classification: (null)] [Priority: 2] {TCP} 10.10.0.66:40018 -> 10.10.0.10:502
