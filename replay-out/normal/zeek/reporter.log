@@ -1,2 +1,0 @@
-{"ts":1796849859.34305,"level":"Reporter::INFO","message":"OTMonitor: learning baseline for 1.0 min","location":"/opt/ot-monitor/ot_monitor.zeek, line 118"}
-{"ts":1796849919.454407,"level":"Reporter::INFO","message":"OTMonitor: baseline complete (1 masters, 1 rate baselines). Detection active.","location":"/opt/ot-monitor/ot_monitor.zeek, lines 78-79"}
