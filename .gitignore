@@ -2,3 +2,12 @@ logs/*
 !logs/.gitkeep
 __pycache__/
 *.pyc
+@"
+replay-out/
+__pycache__/
+*.pyc
+"@ | Set-Content .gitignore
+git rm -r --cached logs replay-out -q 2>$null
+git add -A
+git commit -m "Add .gitignore"logs/
+replay-out/

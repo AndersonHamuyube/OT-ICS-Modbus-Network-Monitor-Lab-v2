@@ -52,6 +52,7 @@ Requirements: Docker Desktop and Python 3.10+ (PowerShell commands shown).
 
 ```powershell
 # 1. Start the lab (PLC, HMI, Zeek, Suricata)
+New-Item -ItemType Directory -Force logs\suricata | Out-Null
 docker compose up -d --build
 
 # 2. Wait about 70 s with no attacks so Zeek can learn the baseline
